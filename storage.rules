@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow read and write access to all paths.
+    // This is insecure for production applications, but is useful for demos.
+    match /{allPaths=**} {
+      allow read, write;
+    }
+  }
+}
